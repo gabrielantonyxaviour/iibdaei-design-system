@@ -1,0 +1,396 @@
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* iibdaei — Najdi Sand / Palm Green / Desert Gold (warm light) */
+:root,
+.dark {
+  /* Warm Najdi sand background */
+  --background: oklch(0.965 0.012 84);
+  --foreground: oklch(0.23 0.018 75);
+
+  /* Cards - warm cream */
+  --card: oklch(0.985 0.008 84);
+  --card-foreground: oklch(0.23 0.018 75);
+
+  /* Popover */
+  --popover: oklch(0.985 0.008 84);
+  --popover-foreground: oklch(0.23 0.018 75);
+
+  /* Primary - deep palm green */
+  --primary: oklch(0.46 0.082 162);
+  --primary-foreground: oklch(0.97 0.012 84);
+
+  /* Secondary - warm sand */
+  --secondary: oklch(0.93 0.013 82);
+  --secondary-foreground: oklch(0.3 0.02 70);
+
+  /* Muted - soft warm taupe */
+  --muted: oklch(0.92 0.013 82);
+  --muted-foreground: oklch(0.52 0.022 72);
+
+  /* Accent - desert gold */
+  --accent: oklch(0.74 0.118 82);
+  --accent-foreground: oklch(0.26 0.03 70);
+
+  /* Destructive - terracotta */
+  --destructive: oklch(0.55 0.17 35);
+  --destructive-foreground: oklch(0.98 0.01 84);
+
+  /* Borders - warm */
+  --border: oklch(0.87 0.014 80);
+  --input: oklch(0.9 0.013 80);
+  --ring: oklch(0.46 0.082 162);
+
+  /* Charts - green & gold variations */
+  --chart-1: oklch(0.46 0.082 162);
+  --chart-2: oklch(0.74 0.118 82);
+  --chart-3: oklch(0.56 0.07 165);
+  --chart-4: oklch(0.64 0.1 95);
+  --chart-5: oklch(0.38 0.06 160);
+
+  --radius: 0.5rem;
+
+  /* Brand atmosphere tokens */
+  --ink: oklch(0.21 0.028 165);
+  --ink-foreground: oklch(0.94 0.015 84);
+  --brand-green: oklch(0.46 0.082 162);
+  --brand-gold: oklch(0.74 0.118 82);
+  --sand: oklch(0.965 0.012 84);
+
+  /* Sidebar */
+  --sidebar: oklch(0.95 0.012 84);
+  --sidebar-foreground: oklch(0.23 0.018 75);
+  --sidebar-primary: oklch(0.46 0.082 162);
+  --sidebar-primary-foreground: oklch(0.97 0.012 84);
+  --sidebar-accent: oklch(0.74 0.118 82);
+  --sidebar-accent-foreground: oklch(0.26 0.03 70);
+  --sidebar-border: oklch(0.87 0.014 80);
+  --sidebar-ring: oklch(0.46 0.082 162);
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: var(--font-display), "Bricolage Grotesque", serif;
+  --font-arabic: var(--font-plex-arabic), "IBM Plex Sans Arabic", sans-serif;
+  --font-serif: var(--font-fraunces), Fraunces, Georgia, serif;
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-brand-green: var(--brand-green);
+  --color-brand-gold: var(--brand-gold);
+  --color-sand: var(--sand);
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position:
+        50% 50%,
+        50% 50%;
+    }
+    to {
+      background-position:
+        350% 50%,
+        350% 50%;
+    }
+  }
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Desert gold text selection */
+  ::selection {
+    background-color: oklch(0.74 0.118 82 / 0.35);
+    color: oklch(0.23 0.018 75);
+  }
+  ::-moz-selection {
+    background-color: oklch(0.74 0.118 82 / 0.35);
+    color: oklch(0.23 0.018 75);
+  }
+
+  /* RTL Support */
+  html[dir="rtl"] {
+    font-family: var(--font-plex-arabic), var(--font-sans), sans-serif;
+  }
+
+  html[dir="rtl"] body {
+    text-align: right;
+  }
+
+  /* Fix input outline/border for dark mode */
+  input,
+  textarea,
+  select {
+    outline: none !important;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+  }
+}
+
+/* RTL-specific styles */
+[dir="rtl"] .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* WebGL Particle Background */
+#webgl {
+  width: 100%;
+  height: 100%;
+}
+
+#webgl canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Spotlight Animation */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+/* Gradient Animation */
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 15s ease infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Pulse Glow */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* 3D Transform Support */
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Background Gradient Mesh */
+.bg-mesh {
+  background:
+    radial-gradient(at 40% 20%, var(--accent) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(120, 119, 198, 0.3) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, var(--accent) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(0, 100, 255, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--accent) 0px, transparent 50%);
+}
+
+/* Conic Gradient Background */
+.bg-gradient-conic {
+  background: conic-gradient(var(--tw-gradient-stops));
+}
+
+/* Radial Gradient */
+.bg-gradient-radial {
+  background: radial-gradient(var(--tw-gradient-stops));
+}
+
+/* Cell Ripple Animation */
+@keyframes cell-ripple {
+  0% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
+.animate-cell-ripple {
+  animation: cell-ripple var(--duration, 200ms) ease-out forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Film grain overlay (editorial home page port) */
+.grain-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Word/line reveal masks for GSAP text animations. Bottom padding is larger
+   than the other sides so italic serif descenders (g, y, j) have room inside
+   the overflow-hidden mask at tight line-heights — the matching negative
+   bottom margin keeps the visual gap to the next line unchanged. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.04em 0.26em;
+  margin: -0.08em -0.04em -0.26em;
+}
+.reveal-line > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Number outline treatment (pillar numbers) */
+.num-outline {
+  -webkit-text-stroke: 1.5px var(--brand-gold);
+  color: transparent;
+}
+
+/* Marquee (editorial home page port) — namespaced to avoid colliding with
+   the pre-existing GSAP-driven `.marquee-track` query-selector hook used by
+   components/sections/statistics-client.tsx and
+   components/services/stats-cta-section.tsx */
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+@keyframes marquee-scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.editorial-marquee-track.marquee-anim {
+  animation: marquee-scroll-x 38s linear infinite;
+}
+
+/* Pillar media motion accents */
+@keyframes grid-drift {
+  to { background-position: 38px 38px, 38px 38px; }
+}
+@keyframes media-pulse {
+  0%, 100% { transform: scale(0.76); opacity: 0.18; }
+  48% { transform: scale(1.1); opacity: 0.74; }
+}
+@keyframes media-relay {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.84); opacity: 0.28; }
+  50% { transform: translate3d(42px, 24px, 0) scale(1.04); opacity: 0.76; }
+}
+@keyframes scroll-cue-nudge {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+.scroll-cue-anim {
+  animation: scroll-cue-nudge 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee-track.marquee-anim { animation: none; }
+  .scroll-cue-anim { animation: none; }
+}
